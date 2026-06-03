@@ -2,3 +2,16 @@
 node_modules/
 dist/
 .vite/
+
+# Local prototype scaffolding and superseded visual experiments
+.npmrc
+AGENTS.md
+vite.config.mjs
+public/assets/car-paddock.png
+public/assets/wheel-*-source.png
+public/assets/wheel-flow.png
+public/assets/wheel-turbine.png
+public/assets/wheel-vertex.png
+qa-comparison.png
+qa-implementation.png
+qa-source.png
