@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>APEX FORGED — 3D Wheel Configurator</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="app stage-build" id="app">
+      <div class="backgrounds" aria-hidden="true">
+        <img class="scene scene-build" src="./public/assets/scene-build.png" alt="" />
+        <img class="scene scene-config" src="./public/assets/scene-config.png" alt="" />
+        <img class="scene scene-checkout" src="./public/assets/scene-checkout-laguna.png" alt="" />
+      </div>
+      <div class="scene-tint" aria-hidden="true"></div>
+
+      <header>
+        <button class="brand" id="brand" aria-label="Return to opening scene">APEX FORGED</button>
+        <nav>
+          <button id="scenes-button">Scenes</button>
+          <button id="garage-button">Garage</button>
+          <button>Support</button>
+        </nav>
+      </header>
+
+      <section class="intro stage-content">
+        <p class="eyebrow">Precision fitment. Real performance.</p>
+        <h1>Build the wheel.<br />Shape the drive.</h1>
+        <p class="intro-copy">A real product configurator with a track-bred point of view.</p>
+      </section>
+
+      <section class="model-stage" aria-label="Interactive 3D vehicle preview">
+        <canvas id="car-canvas"></canvas>
+        <div class="rotate-hint"><span>Drag to rotate</span><b id="view-angle">34°</b></div>
+      </section>
+
+      <aside class="config-panel stage-content">
+        <div class="panel-head">
+          <p>Build 01</p>
+          <h2>Configure your vehicle</h2>
+          <span>Vehicle and wheel geometry update together.</span>
+        </div>
+
+        <div class="section-label">Vehicle style <em id="car-name">Apex Coupe</em></div>
+        <div class="car-list" id="car-list"></div>
+
+        <div class="section-label">Paint color <em id="paint-name">Nardo Silver</em></div>
+        <div class="swatches" id="paint-list"></div>
+
+        <div class="section-label">Wheel collection <em id="wheel-name">Flow F10</em></div>
+        <div class="wheel-list" id="wheel-list"></div>
+
+        <div class="spec-grid">
+          <div class="field">
+            <div><span>Diameter</span><strong id="size-value">21 inch</strong></div>
+            <div class="stepper"><button id="size-down" aria-label="Decrease wheel size">−</button><button id="size-up" aria-label="Increase wheel size">+</button></div>
+          </div>
+          <div class="field">
+            <div><span>Wheel color</span><strong id="finish-value">Polished Titanium</strong></div>
+            <select id="finish"><option>Polished Titanium</option><option>Satin Graphite</option><option>Brushed Silver</option><option>Motorsport Bronze</option></select>
+          </div>
+        </div>
+      </aside>
+
+      <section class="checkout-panel stage-content">
+        <p class="eyebrow">Laguna Seca · California</p>
+        <h2>Your build is ready.</h2>
+        <p class="checkout-copy">Your vehicle-specific wheel set has been checked for fitment and is ready for the road.</p>
+        <div class="order-lines">
+          <div><span>Vehicle</span><strong id="order-car">Apex Coupe</strong></div>
+          <div><span>Wheel set</span><strong id="order-wheel">Flow F10 · 21"</strong></div>
+          <div><span>Finish</span><strong id="order-finish">Polished Titanium</strong></div>
+          <div><span>Shipping</span><strong>Complimentary</strong></div>
+        </div>
+        <div class="checkout-total"><span>Total</span><strong id="checkout-price">$3,600</strong></div>
+        <button class="checkout-action" id="checkout-action">Proceed to checkout</button>
+        <button class="text-action" id="back-to-build">Back to configuration</button>
+      </section>
+
+      <section class="trust-bar stage-content">
+        <div><strong>Fitment guaranteed</strong><span>Engineered for your vehicle.</span></div>
+        <div><strong>Lifetime structural warranty</strong><span>Built to last. Guaranteed.</span></div>
+        <div><strong>Free shipping</strong><span>Delivered to your door.</span></div>
+      </section>
+
+      <button class="play stage-content" id="build-button"><span>BUILD</span><b>Enter the configurator</b></button>
+
+      <section class="build-summary stage-content">
+        <div>
+          <span>Configured set</span>
+          <strong id="summary">Flow F10 · 21" · Polished Titanium</strong>
+        </div>
+        <div class="price"><strong id="price">$3,600</strong><span>/ set</span></div>
+        <button id="review-button">Review order</button>
+      </section>
+
+      <div class="scene-menu" id="scene-menu" hidden>
+        <strong>Three-scene journey</strong>
+        <span>01 Build Studio</span>
+        <span>02 Configuration Bay</span>
+        <span>03 Laguna Seca Review</span>
+      </div>
+
+      <div class="toast" id="toast" hidden>
+        <strong id="toast-title">Garage</strong>
+        <span id="toast-copy">No saved builds yet.</span>
+        <button id="close-toast">Close</button>
+      </div>
+    </main>
+    <script src="./src/app.js"></script>
+  </body>
+</html>
